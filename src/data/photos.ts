@@ -2,7 +2,7 @@
 // Drop exported JPEGs into public/photos/, then add an entry below.
 // width/height should match the actual image dimensions (used for PhotoSwipe).
 
-export type Category = 'wedding' | 'event' | 'pride' | 'portrait' | 'landscape';
+export type Category = 'wedding' | 'event' | 'pride' | 'portrait';
 
 export interface Photo {
   src: string;
