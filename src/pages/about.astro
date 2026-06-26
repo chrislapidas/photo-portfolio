@@ -3,34 +3,62 @@ import Base from '../layouts/Base.astro';
 import Nav from '../components/Nav.astro';
 ---
 
-<Base title="About — Chris" description="About the photographer">
+<Base
+  title="About — Chris"
+  description="Rhode Island photographer available for weddings, events, portraits, and pride celebrations."
+>
   <Nav />
   <main class="about">
     <div class="about__inner">
+
+      <p class="about__eyebrow">Rhode Island · Available Nationwide</p>
       <h1 class="about__name">Chris.</h1>
 
       <p class="about__bio">
-        Based in Rhode Island. Shooting with a Fujifilm X100VI and a Sony A7C —
-        one for the streets, one for the light.
+        I'm a photographer based in Rhode Island, specializing in weddings,
+        events, and portraits. I believe the best photographs happen when people
+        forget the camera is there — so I stay quiet, stay close, and wait for
+        the real moments.
       </p>
 
       <p class="about__bio">
-        Drawn to the New England coast: fog, salt, weathered wood, and the hour
-        before the tourists arrive. The X100VI goes everywhere. The A7C comes out
-        when the light gets serious.
+        I've shot throughout New England and travel for the right projects.
+        Whether it's an intimate elopement on the coast or a full wedding
+        weekend, I bring the same attention and care to every frame.
       </p>
 
-      <div class="about__gear">
-        <h2 class="about__gear-label">Gear</h2>
-        <ul>
-          <li>Fujifilm X100VI</li>
-          <li>Sony A7C</li>
+      <div class="about__services">
+        <h2 class="about__section-label">Services</h2>
+        <ul class="about__service-list">
+          <li>
+            <span class="about__service-name">Weddings &amp; Elopements</span>
+            <span class="about__service-desc">Full day, half day, and micro-wedding coverage</span>
+          </li>
+          <li>
+            <span class="about__service-name">Events &amp; Galas</span>
+            <span class="about__service-desc">Corporate, social, and nonprofit events</span>
+          </li>
+          <li>
+            <span class="about__service-name">Portraits &amp; Headshots</span>
+            <span class="about__service-desc">Individuals, couples, and teams</span>
+          </li>
+          <li>
+            <span class="about__service-name">Pride &amp; LGBTQ+ Events</span>
+            <span class="about__service-desc">Festivals, ceremonies, and celebrations</span>
+          </li>
         </ul>
       </div>
 
-      <a class="about__contact" href="mailto:hello@example.com">
-        Get in touch ↗
-      </a>
+      <div class="about__contact" id="contact">
+        <h2 class="about__section-label">Get in touch</h2>
+        <p class="about__contact-note">
+          Tell me about your project and I'll get back to you within 48 hours.
+        </p>
+        <a class="about__cta" href="mailto:hello@example.com">
+          hello@example.com
+        </a>
+      </div>
+
     </div>
   </main>
 </Base>
@@ -40,60 +68,106 @@ import Nav from '../components/Nav.astro';
     min-height: 100dvh;
     display: flex;
     align-items: center;
-    padding: 6rem clamp(1rem, 10vw, 12rem);
+    padding: 8rem clamp(1.25rem, 10vw, 14rem) 5rem;
   }
 
   .about__inner {
-    max-width: 520px;
+    max-width: 560px;
+  }
+
+  .about__eyebrow {
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 1rem;
   }
 
   .about__name {
     font-family: var(--font-display);
-    font-size: clamp(2.5rem, 6vw, 4rem);
-    font-weight: 400;
-    letter-spacing: -0.02em;
+    font-style: italic;
+    font-size: clamp(2.75rem, 7vw, 4.5rem);
+    font-weight: 300;
+    letter-spacing: -0.01em;
+    line-height: 1;
     margin-bottom: 2rem;
+    color: var(--off-white);
   }
 
   .about__bio {
-    font-size: 1rem;
-    line-height: 1.75;
-    color: #b0aca6;
+    font-size: 0.975rem;
+    line-height: 1.8;
+    color: rgba(244, 241, 236, 0.65);
+    margin-bottom: 1.1rem;
+  }
+
+  .about__section-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 400;
     margin-bottom: 1.25rem;
   }
 
-  .about__gear {
-    margin-top: 2.5rem;
-    margin-bottom: 2.5rem;
-    border-top: 1px solid #222;
-    padding-top: 1.5rem;
+  .about__services {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.07);
   }
 
-  .about__gear-label {
-    font-size: 0.7rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--sage);
-    margin-bottom: 0.75rem;
-    font-weight: 400;
-  }
-
-  .about__gear ul {
+  .about__service-list {
     list-style: none;
-    font-size: 0.9rem;
-    line-height: 2;
-    color: #b0aca6;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .about__service-list li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .about__service-name {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.15rem;
+    font-weight: 300;
+    color: var(--off-white);
+  }
+
+  .about__service-desc {
+    font-size: 0.78rem;
+    color: var(--muted);
+    letter-spacing: 0.02em;
   }
 
   .about__contact {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.07);
+  }
+
+  .about__contact-note {
+    font-size: 0.875rem;
+    color: rgba(244, 241, 236, 0.55);
+    line-height: 1.6;
+    margin-bottom: 1.25rem;
+  }
+
+  .about__cta {
     display: inline-block;
     font-size: 0.8rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--amber);
-    border-bottom: 1px solid var(--amber);
-    padding-bottom: 0.1em;
-    transition: opacity 0.2s;
+    border-bottom: 1px solid rgba(196, 149, 90, 0.4);
+    padding-bottom: 0.15em;
+    transition: border-color 0.2s, opacity 0.2s;
   }
-  .about__contact:hover { opacity: 0.7; }
+  .about__cta:hover {
+    border-color: var(--amber);
+    opacity: 0.8;
+  }
 </style>

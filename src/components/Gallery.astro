@@ -8,7 +8,6 @@ interface Props {
 const { photos } = Astro.props;
 ---
 
-<!-- PhotoSwipe CSS -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/photoswipe@5/dist/photoswipe.css" />
 
 <div class="gallery" id="gallery">
@@ -30,15 +29,16 @@ const { photos } = Astro.props;
         loading={i < 6 ? 'eager' : 'lazy'}
         decoding="async"
       />
-      <div class="gallery__overlay">
-        <span class="gallery__caption">{photo.alt}</span>
-        {photo.location && (
-          <span class="gallery__location">{photo.location}</span>
-        )}
-        {photo.camera && (
-          <span class="gallery__camera">{photo.camera}</span>
-        )}
-      </div>
+      {(photo.alt !== 'Photo' || photo.location) && (
+        <div class="gallery__overlay">
+          {photo.alt !== 'Photo' && (
+            <span class="gallery__caption">{photo.alt}</span>
+          )}
+          {photo.location && (
+            <span class="gallery__location">{photo.location}</span>
+          )}
+        </div>
+      )}
     </a>
   ))}
 </div>
@@ -52,7 +52,7 @@ const { photos } = Astro.props;
     children: 'a.gallery__item:not([hidden])',
     pswpModule: () => import('photoswipe'),
     showHideAnimationType: 'zoom',
-    paddingFn: () => ({ top: 40, bottom: 40, left: 60, right: 60 }),
+    paddingFn: () => ({ top: 48, bottom: 48, left: 64, right: 64 }),
   });
   lightbox.init();
 
@@ -80,7 +80,7 @@ const { photos } = Astro.props;
   .gallery {
     columns: 2 300px;
     column-gap: var(--gap);
-    padding: 130px clamp(0.75rem, 3vw, 2rem) 4rem;
+    padding: 125px clamp(0.75rem, 3vw, 2.5rem) 5rem;
   }
 
   @media (min-width: 1100px) {
@@ -94,7 +94,7 @@ const { photos } = Astro.props;
     position: relative;
     overflow: hidden;
     cursor: zoom-in;
-    background: #1a1a1a;
+    background: #161616;
   }
 
   .gallery__item[hidden] { display: none; }
@@ -103,8 +103,8 @@ const { photos } = Astro.props;
     width: 100%;
     height: auto;
     display: block;
-    transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-                filter 0.3s ease;
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                filter 0.4s ease;
     will-change: transform;
   }
 
@@ -114,43 +114,33 @@ const { photos } = Astro.props;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    padding: 1rem;
-    background: linear-gradient(to top, rgba(13,13,13,0.75) 0%, transparent 60%);
+    padding: 1.25rem 1rem;
+    background: linear-gradient(to top, rgba(12,12,12,0.8) 0%, transparent 55%);
     opacity: 0;
-    transition: opacity 0.3s ease;
+    transition: opacity 0.35s ease;
   }
 
   .gallery__item:hover .gallery__overlay { opacity: 1; }
   .gallery__item:hover img {
-    transform: scale(1.03);
-    filter: brightness(0.85);
+    transform: scale(1.04);
+    filter: brightness(0.82);
   }
 
   .gallery__caption {
     font-family: var(--font-display);
-    font-size: 0.95rem;
+    font-style: italic;
+    font-size: 1rem;
+    font-weight: 300;
     color: var(--off-white);
     line-height: 1.2;
   }
 
   .gallery__location {
-    font-size: 0.7rem;
-    letter-spacing: 0.08em;
-    color: var(--sage);
-    margin-top: 0.25rem;
-  }
-
-  .gallery__camera {
-    position: absolute;
-    top: 0.75rem;
-    right: 0.75rem;
     font-size: 0.65rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    background: rgba(196, 149, 90, 0.85);
-    color: var(--black);
-    padding: 0.2em 0.5em;
-    font-weight: 500;
+    color: rgba(244, 241, 236, 0.55);
+    margin-top: 0.3rem;
   }
 
   @media (hover: none) {

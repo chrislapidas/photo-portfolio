@@ -1,15 +1,15 @@
 ---
 const navLinks = [
-  { href: '/',        label: 'Work'  },
-  { href: '/about',   label: 'About' },
+  { href: '/',      label: 'Work'  },
+  { href: '/about', label: 'About' },
 ];
 
 const categories = [
-  { value: 'all',       label: 'All'       },
-  { value: 'wedding',   label: 'Wedding'   },
-  { value: 'event',     label: 'Event'     },
-  { value: 'pride',     label: 'Pride'     },
-  { value: 'portrait',  label: 'Portrait'  },
+  { value: 'all',      label: 'All'      },
+  { value: 'wedding',  label: 'Wedding'  },
+  { value: 'event',    label: 'Event'    },
+  { value: 'pride',    label: 'Pride'    },
+  { value: 'portrait', label: 'Portrait' },
 ];
 
 const current = Astro.url.pathname;
@@ -32,6 +32,9 @@ const showFilters = current === '/';
           </a>
         </li>
       ))}
+      <li>
+        <a href="/about#contact" class="nav__book">Book</a>
+      </li>
     </ul>
   </nav>
 
@@ -57,46 +60,65 @@ const showFilters = current === '/';
     top: 0;
     inset-inline: 0;
     z-index: 100;
-    background: rgba(13, 13, 13, 0.92);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    background: rgba(12, 12, 12, 0.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   }
 
   .nav {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 1.25rem clamp(1rem, 4vw, 2.5rem);
+    padding: 1.1rem clamp(1rem, 4vw, 2.5rem);
   }
 
   .nav__wordmark {
     font-family: var(--font-display);
-    font-size: 1.25rem;
-    letter-spacing: -0.01em;
+    font-style: italic;
+    font-size: 1.4rem;
+    font-weight: 400;
+    letter-spacing: 0.01em;
   }
-  .nav__wordmark span { color: var(--amber); }
+  .nav__wordmark span { color: var(--amber); font-style: normal; }
 
   .nav__links {
     display: flex;
+    align-items: center;
     gap: 2rem;
     list-style: none;
   }
 
   .nav__link {
-    font-size: 0.8rem;
+    font-size: 0.75rem;
     font-weight: 400;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--grey);
+    color: var(--muted);
     transition: color 0.2s;
   }
   .nav__link:hover,
   .nav__link--active { color: var(--off-white); }
 
+  .nav__book {
+    font-size: 0.7rem;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--amber);
+    border: 1px solid rgba(196, 149, 90, 0.5);
+    padding: 0.4em 1em;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .nav__book:hover {
+    background: rgba(196, 149, 90, 0.08);
+    border-color: var(--amber);
+  }
+
   .filter-bar {
     display: flex;
     gap: 0.25rem;
-    padding: 0.5rem clamp(1rem, 4vw, 2.5rem) 0.75rem;
+    padding: 0.45rem clamp(1rem, 4vw, 2.5rem) 0.6rem;
     border-top: 1px solid rgba(255, 255, 255, 0.05);
     overflow-x: auto;
     scrollbar-width: none;
@@ -107,23 +129,22 @@ const showFilters = current === '/';
   .filter-btn {
     background: none;
     border: 1px solid transparent;
-    color: var(--grey);
+    color: var(--muted);
     font-family: var(--font-body);
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     font-weight: 400;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.13em;
     text-transform: uppercase;
-    padding: 0.35em 0.9em;
+    padding: 0.3em 0.85em;
     cursor: pointer;
+    white-space: nowrap;
     transition: color 0.2s, border-color 0.2s;
-    border-radius: 2px;
+    border-radius: 1px;
   }
-
   .filter-btn:hover {
     color: var(--off-white);
-    border-color: var(--grey);
+    border-color: rgba(255,255,255,0.2);
   }
-
   .filter-btn--active {
     color: var(--off-white);
     border-color: var(--amber);
