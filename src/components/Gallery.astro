@@ -1,0 +1,159 @@
+---
+import type { Photo } from '../data/photos';
+
+interface Props {
+  photos: Photo[];
+}
+
+const { photos } = Astro.props;
+---
+
+<!-- PhotoSwipe CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/photoswipe@5/dist/photoswipe.css" />
+
+<div class="gallery" id="gallery">
+  {photos.map((photo, i) => (
+    <a
+      class="gallery__item"
+      href={photo.src}
+      data-pswp-width={photo.width}
+      data-pswp-height={photo.height}
+      data-pswp-src={photo.src}
+      data-category={photo.category}
+      target="_blank"
+      rel="noreferrer"
+      aria-label={photo.alt}
+    >
+      <img
+        src={photo.thumb}
+        alt={photo.alt}
+        loading={i < 6 ? 'eager' : 'lazy'}
+        decoding="async"
+      />
+      <div class="gallery__overlay">
+        <span class="gallery__caption">{photo.alt}</span>
+        {photo.location && (
+          <span class="gallery__location">{photo.location}</span>
+        )}
+        {photo.camera && (
+          <span class="gallery__camera">{photo.camera}</span>
+        )}
+      </div>
+    </a>
+  ))}
+</div>
+
+<script>
+  import PhotoSwipeLightbox from 'photoswipe/lightbox';
+  import 'photoswipe/style.css';
+
+  const lightbox = new PhotoSwipeLightbox({
+    gallery: '#gallery',
+    children: 'a.gallery__item:not([hidden])',
+    pswpModule: () => import('photoswipe'),
+    showHideAnimationType: 'zoom',
+    paddingFn: () => ({ top: 40, bottom: 40, left: 60, right: 60 }),
+  });
+  lightbox.init();
+
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+  const items = document.querySelectorAll<HTMLElement>('.gallery__item');
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const filter = btn.dataset.filter!;
+
+      buttons.forEach(b => {
+        b.classList.toggle('filter-btn--active', b === btn);
+        b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+      });
+
+      items.forEach(item => {
+        const match = filter === 'all' || item.dataset.category === filter;
+        item.hidden = !match;
+      });
+    });
+  });
+</script>
+
+<style>
+  .gallery {
+    columns: 2 300px;
+    column-gap: var(--gap);
+    padding: 130px clamp(0.75rem, 3vw, 2rem) 4rem;
+  }
+
+  @media (min-width: 1100px) {
+    .gallery { columns: 3 300px; }
+  }
+
+  .gallery__item {
+    display: block;
+    break-inside: avoid;
+    margin-bottom: var(--gap);
+    position: relative;
+    overflow: hidden;
+    cursor: zoom-in;
+    background: #1a1a1a;
+  }
+
+  .gallery__item[hidden] { display: none; }
+
+  .gallery__item img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                filter 0.3s ease;
+    will-change: transform;
+  }
+
+  .gallery__overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 1rem;
+    background: linear-gradient(to top, rgba(13,13,13,0.75) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .gallery__item:hover .gallery__overlay { opacity: 1; }
+  .gallery__item:hover img {
+    transform: scale(1.03);
+    filter: brightness(0.85);
+  }
+
+  .gallery__caption {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    color: var(--off-white);
+    line-height: 1.2;
+  }
+
+  .gallery__location {
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    color: var(--sage);
+    margin-top: 0.25rem;
+  }
+
+  .gallery__camera {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: rgba(196, 149, 90, 0.85);
+    color: var(--black);
+    padding: 0.2em 0.5em;
+    font-weight: 500;
+  }
+
+  @media (hover: none) {
+    .gallery__overlay { opacity: 1; }
+  }
+</style>

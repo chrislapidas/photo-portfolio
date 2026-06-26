@@ -1,0 +1,99 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+---
+
+<Base title="About — Chris" description="About the photographer">
+  <Nav />
+  <main class="about">
+    <div class="about__inner">
+      <h1 class="about__name">Chris.</h1>
+
+      <p class="about__bio">
+        Based in Rhode Island. Shooting with a Fujifilm X100VI and a Sony A7C —
+        one for the streets, one for the light.
+      </p>
+
+      <p class="about__bio">
+        Drawn to the New England coast: fog, salt, weathered wood, and the hour
+        before the tourists arrive. The X100VI goes everywhere. The A7C comes out
+        when the light gets serious.
+      </p>
+
+      <div class="about__gear">
+        <h2 class="about__gear-label">Gear</h2>
+        <ul>
+          <li>Fujifilm X100VI</li>
+          <li>Sony A7C</li>
+        </ul>
+      </div>
+
+      <a class="about__contact" href="mailto:hello@example.com">
+        Get in touch ↗
+      </a>
+    </div>
+  </main>
+</Base>
+
+<style>
+  .about {
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    padding: 6rem clamp(1rem, 10vw, 12rem);
+  }
+
+  .about__inner {
+    max-width: 520px;
+  }
+
+  .about__name {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    margin-bottom: 2rem;
+  }
+
+  .about__bio {
+    font-size: 1rem;
+    line-height: 1.75;
+    color: #b0aca6;
+    margin-bottom: 1.25rem;
+  }
+
+  .about__gear {
+    margin-top: 2.5rem;
+    margin-bottom: 2.5rem;
+    border-top: 1px solid #222;
+    padding-top: 1.5rem;
+  }
+
+  .about__gear-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 0.75rem;
+    font-weight: 400;
+  }
+
+  .about__gear ul {
+    list-style: none;
+    font-size: 0.9rem;
+    line-height: 2;
+    color: #b0aca6;
+  }
+
+  .about__contact {
+    display: inline-block;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--amber);
+    border-bottom: 1px solid var(--amber);
+    padding-bottom: 0.1em;
+    transition: opacity 0.2s;
+  }
+  .about__contact:hover { opacity: 0.7; }
+</style>

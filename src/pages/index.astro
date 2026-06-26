@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Gallery from '../components/Gallery.astro';
+import { photos } from '../data/photos';
+---
+
+<Base>
+  <Nav />
+  <main>
+    <Gallery photos={photos} />
+  </main>
+</Base>
