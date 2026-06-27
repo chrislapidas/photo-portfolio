@@ -1,7 +1,6 @@
 ---
 const navLinks = [
-  { href: '/',      label: 'Work'  },
-  { href: '/about', label: 'About' },
+  { href: '/', label: 'Work' },
 ];
 
 const categories = [
@@ -18,7 +17,7 @@ const showFilters = current === '/';
 
 <header class="header">
   <nav class="nav">
-    <a href="/" class="nav__wordmark">Chris<span>.</span></a>
+    <a href="/" class="nav__wordmark">Chris Lapidas</a>
 
     <ul class="nav__links" role="list">
       {navLinks.map(({ href, label }) => (
@@ -33,7 +32,12 @@ const showFilters = current === '/';
         </li>
       ))}
       <li>
-        <a href="/about#contact" class="nav__book">Book</a>
+        <a
+          href="/about"
+          class:list={['nav__book', { 'nav__book--active': current === '/about' }]}
+        >
+          About &amp; Book
+        </a>
       </li>
     </ul>
   </nav>
@@ -110,7 +114,8 @@ const showFilters = current === '/';
     padding: 0.4em 1em;
     transition: background 0.2s, border-color 0.2s;
   }
-  .nav__book:hover {
+  .nav__book:hover,
+  .nav__book--active {
     background: rgba(196, 149, 90, 0.08);
     border-color: var(--amber);
   }
